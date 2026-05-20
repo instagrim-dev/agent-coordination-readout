@@ -19,6 +19,7 @@ reviewable while staying aligned with the live BMO implementation.
 - [SPEC.md](SPEC.md) - normative behavioral contract.
 - [schemas/stigmergic-delivery.schema.json](schemas/stigmergic-delivery.schema.json) - draft JSON schema for wire/read models.
 - [examples/](examples/) - concrete JSON examples.
+- [traces/](traces/) - replayable reference trace corpus.
 - [conformance/README.md](conformance/README.md) - conformance test expectations.
 
 ## Design Boundary
@@ -38,4 +39,3 @@ The initial draft is grounded in the local BMO source tree:
 - `../bmo/internal/app/recommendation_outcome_ledger.go`
 - `../bmo/docs/topics/stigmergic-delivery.md`
 - `../bmo/docs/topics/programmable-signal-fabric.md`
-

@@ -1,0 +1,100 @@
+{
+  "trace_scenarios": [
+    {
+      "id": "followed-recommendation",
+      "title": "Followed recommendation improves pressure",
+      "trace_file": "followed-recommendation.jsonl",
+      "expected": {
+        "command_followed": true,
+        "terminal_pressure_outcome": "improved",
+        "latest_recommendation": "investigate",
+        "freshness_state": "surging",
+        "stale_thread": false,
+        "orphan_thread": false,
+        "low_calibration": false,
+        "contested": false,
+        "required_next_agent_fields": ["root_zone", "latest_recommendation", "active_command_history", "open_risks", "freshness_state"]
+      }
+    },
+    {
+      "id": "ignored-recommendation",
+      "title": "Ignored recommendation remains unfollowed",
+      "trace_file": "ignored-recommendation.jsonl",
+      "expected": {
+        "command_followed": false,
+        "terminal_pressure_outcome": "stayed_hot",
+        "latest_recommendation": "investigate",
+        "freshness_state": "current",
+        "stale_thread": false,
+        "orphan_thread": false,
+        "low_calibration": false,
+        "contested": false,
+        "required_next_agent_fields": ["root_zone", "latest_recommendation", "open_risks", "freshness_state"]
+      }
+    },
+    {
+      "id": "stale-pressure",
+      "title": "Stale pressure requires handoff caution",
+      "trace_file": "stale-pressure.jsonl",
+      "expected": {
+        "command_followed": false,
+        "terminal_pressure_outcome": "stale",
+        "latest_recommendation": "prune",
+        "freshness_state": "stale",
+        "stale_thread": true,
+        "orphan_thread": false,
+        "low_calibration": false,
+        "contested": false,
+        "required_next_agent_fields": ["root_zone", "latest_recommendation", "open_risks", "freshness_state", "stale_thread"]
+      }
+    },
+    {
+      "id": "orphan-thread",
+      "title": "Command activity without improving pressure creates orphan thread",
+      "trace_file": "orphan-thread.jsonl",
+      "expected": {
+        "command_followed": true,
+        "terminal_pressure_outcome": "stayed_hot",
+        "latest_recommendation": "investigate",
+        "freshness_state": "current",
+        "stale_thread": false,
+        "orphan_thread": true,
+        "low_calibration": false,
+        "contested": false,
+        "required_next_agent_fields": ["root_zone", "latest_recommendation", "active_command_history", "open_risks", "freshness_state", "orphan_thread"]
+      }
+    },
+    {
+      "id": "low-calibration",
+      "title": "Thin historical sample lowers recommendation trust",
+      "trace_file": "low-calibration.jsonl",
+      "expected": {
+        "command_followed": false,
+        "terminal_pressure_outcome": "unchanged",
+        "latest_recommendation": "observe",
+        "freshness_state": "recent",
+        "stale_thread": false,
+        "orphan_thread": false,
+        "low_calibration": true,
+        "contested": false,
+        "required_next_agent_fields": ["root_zone", "latest_recommendation", "open_risks", "freshness_state"]
+      }
+    },
+    {
+      "id": "contested-pressure",
+      "title": "Conflicting evidence produces contested pressure",
+      "trace_file": "contested-pressure.jsonl",
+      "expected": {
+        "command_followed": false,
+        "terminal_pressure_outcome": "unchanged",
+        "latest_recommendation": "investigate",
+        "freshness_state": "current",
+        "stale_thread": false,
+        "orphan_thread": false,
+        "low_calibration": false,
+        "contested": true,
+        "required_next_agent_fields": ["root_zone", "latest_recommendation", "open_risks", "freshness_state"]
+      }
+    }
+  ]
+}

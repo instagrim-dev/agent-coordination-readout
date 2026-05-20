@@ -314,6 +314,96 @@
         "canary_outcome": { "type": "string" }
       }
     },
+    "nextAgentPacket": {
+      "type": "object",
+      "properties": {
+        "root_zone": { "type": "string" },
+        "related_zones": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "latest_recommendation": { "type": "string" },
+        "active_command_history": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/threadCommand" }
+        },
+        "open_risks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "last_touched_paths": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "freshness_state": { "type": "string" },
+        "stale_thread": { "type": "boolean" },
+        "orphan_thread": { "type": "boolean" },
+        "truncated": { "type": "boolean" },
+        "mutation_boundary": { "type": "string" }
+      },
+      "required": ["root_zone", "latest_recommendation", "freshness_state", "mutation_boundary"]
+    },
+    "traceEvent": {
+      "type": "object",
+      "properties": {
+        "scenario_id": { "type": "string" },
+        "seq": { "type": "integer" },
+        "at_unix": { "type": "integer" },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "deposit_pressure",
+            "recommendation_emitted",
+            "command_recorded",
+            "outcome_observed",
+            "calibration_updated",
+            "thread_summarized"
+          ]
+        },
+        "zone": { "type": "string" },
+        "action": { "type": "string" },
+        "command_action": { "type": "string" },
+        "command_followed": { "type": "boolean" },
+        "pressure": { "$ref": "#/$defs/pressure" },
+        "trend": { "$ref": "#/$defs/trend" },
+        "recommendation": { "$ref": "#/$defs/recommendation" },
+        "recommendation_outcome": { "$ref": "#/$defs/recommendationOutcome" },
+        "recommendation_calibration": { "$ref": "#/$defs/calibration" },
+        "causal_thread_summary": { "$ref": "#/$defs/causalThreadSummary" },
+        "next_agent_packet": { "$ref": "#/$defs/nextAgentPacket" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        }
+      },
+      "required": ["scenario_id", "seq", "kind"]
+    },
+    "traceScenario": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "trace_file": { "type": "string" },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "command_followed": { "type": "boolean" },
+            "terminal_pressure_outcome": { "type": "string" },
+            "latest_recommendation": { "type": "string" },
+            "freshness_state": { "type": "string" },
+            "stale_thread": { "type": "boolean" },
+            "orphan_thread": { "type": "boolean" },
+            "low_calibration": { "type": "boolean" },
+            "contested": { "type": "boolean" },
+            "required_next_agent_fields": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["id", "trace_file", "expected"]
+    },
     "causalThreadMember": {
       "type": "object",
       "properties": {
@@ -394,6 +484,11 @@
     "triage": { "$ref": "#/$defs/triageResult" },
     "recommendation_outcome": { "$ref": "#/$defs/recommendationOutcome" },
     "recommendation_calibration": { "$ref": "#/$defs/calibration" },
+    "trace_event": { "$ref": "#/$defs/traceEvent" },
+    "trace_scenarios": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/traceScenario" }
+    },
     "truncated": { "type": "boolean" }
   }
 }

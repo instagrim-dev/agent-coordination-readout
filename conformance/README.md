@@ -17,6 +17,9 @@ the stigmergic delivery contract.
    truncation state.
 7. CLI, agent, and MCP-style read APIs expose compatible JSON shapes for the
    same underlying read model.
+8. Reference traces replay the lifecycle order from pressure deposit to
+   recommendation, explicit command, outcome, calibration, and causal-thread
+   handoff without embedding raw logs.
 
 ## BMO Reference Checks
 
@@ -29,5 +32,5 @@ task test:stigmergy-spec
 That task validates the reference JSON fixtures against
 `schemas/stigmergic-delivery.schema.json`, checks BMO-generated read payloads
 against the same schema, proves read-purity for explain/triage/signal-zone
-surfaces, and verifies explicit command-event audit rows for the mutation
-commands covered by the contract.
+surfaces, validates `traces/` lifecycle fixtures, and verifies explicit
+command-event audit rows for the mutation commands covered by the contract.
