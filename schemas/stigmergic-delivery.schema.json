@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.bmo.local/stigmergic-delivery/v0.1/schema.json",
+  "title": "Stigmergic Delivery Read Model",
+  "type": "object",
+  "$defs": {
+    "pressure": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "quiet",
+            "active",
+            "warming",
+            "convergent",
+            "saturated",
+            "contested",
+            "avoidable",
+            "boundary_sensitive"
+          ]
+        },
+        "score": { "type": "number" },
+        "positive_count": { "type": "integer" },
+        "negative_count": { "type": "integer" },
+        "avoid_count": { "type": "integer" },
+        "unknown_count": { "type": "integer" },
+        "conflict_count": { "type": "integer" },
+        "independent_lineages": { "type": "integer" },
+        "boundary": { "type": "string" },
+        "basis": { "type": "string" }
+      },
+      "required": ["state"]
+    },
+    "trend": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["current", "recent", "cooling", "surging", "stale"]
+        },
+        "current_deposit_count": { "type": "integer" },
+        "recent_deposit_count": { "type": "integer" },
+        "short_window_seconds": { "type": "integer" },
+        "medium_window_seconds": { "type": "integer" },
+        "newest_signal_created_at_unix": { "type": "integer" },
+        "oldest_signal_created_at_unix": { "type": "integer" }
+      }
+    },
+    "evidenceRef": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string" },
+        "id": { "type": "string" },
+        "zone": { "type": "string" },
+        "state": { "type": "string" },
+        "summary": { "type": "string" }
+      },
+      "required": ["kind"]
+    },
+    "calibration": {
+      "type": "object",
+      "properties": {
+        "family_key": { "type": "string" },
+        "window_seconds": { "type": "integer" },
+        "sample_count": { "type": "integer" },
+        "followed_count": { "type": "integer" },
+        "follow_rate": { "type": "number" },
+        "improved_count": { "type": "integer" },
+        "improvement_rate": { "type": "number" },
+        "stale_count": { "type": "integer" },
+        "worsened_count": { "type": "integer" },
+        "stale_or_worsened_rate": { "type": "number" },
+        "confidence_adjustment": { "type": "number" },
+        "adjusted_confidence": { "type": "number" },
+        "low_calibration": { "type": "boolean" },
+        "flags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "mutation_boundary": { "type": "string" }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "properties": {
+        "action": { "type": "string" },
+        "confidence": { "type": "number" },
+        "calibration": { "$ref": "#/$defs/calibration" },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        },
+        "blocking_evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        },
+        "next_explicit_command": { "type": "string" },
+        "mutation_boundary": { "type": "string" }
+      }
+    },
+    "recommendationOutcome": {
+      "type": "object",
+      "properties": {
+        "snapshot_id": { "type": "string" },
+        "snapshot_emitted_at_unix": { "type": "integer" },
+        "original_action": { "type": "string" },
+        "original_pressure_state": { "type": "string" },
+        "original_trend_state": { "type": "string" },
+        "followed_command_action": { "type": "string" },
+        "followed_at_unix": { "type": "integer" },
+        "command_followed": { "type": "boolean" },
+        "pressure_outcome": {
+          "type": "string",
+          "enum": ["improved", "stayed_hot", "worsened", "stale", "unchanged"]
+        },
+        "canary_outcome": { "type": "string" }
+      }
+    },
+    "causalThread": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "root_zone": { "type": "string" },
+        "summary": { "$ref": "#/$defs/causalThreadSummary" },
+        "members": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/causalThreadMember" }
+        },
+        "relationship_kinds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": { "type": "number" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        },
+        "truncated": { "type": "boolean" }
+      }
+    },
+    "causalThreadSummary": {
+      "type": "object",
+      "properties": {
+        "root_zone": { "type": "string" },
+        "related_zones": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "related_zone_count": { "type": "integer" },
+        "latest_recommendation": { "type": "string" },
+        "open_risks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "last_touched_paths": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "session_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "workflow_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "workstream_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "output_refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "freshness_state": { "type": "string" },
+        "newest_evidence_created_at_unix": { "type": "integer" },
+        "stale_thread": { "type": "boolean" },
+        "orphan_thread": { "type": "boolean" },
+        "truncated": { "type": "boolean" },
+        "mutation_boundary": { "type": "string" }
+      }
+    },
+    "causalThreadMember": {
+      "type": "object",
+      "properties": {
+        "zone": { "type": "string" },
+        "relationship_kind": { "type": "string" },
+        "relationship_kinds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": { "type": "number" },
+        "pressure_state": { "type": "string" },
+        "pressure_score": { "type": "number" },
+        "trend_state": { "type": "string" },
+        "recommendation_action": { "type": "string" },
+        "manifest_id": { "type": "string" },
+        "rule_config_id": { "type": "string" },
+        "signal_id": { "type": "string" },
+        "newest_evidence_created_at_unix": { "type": "integer" },
+        "last_touched_paths": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "session_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "workflow_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "workstream_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "output_refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "followed_command": { "type": "string" },
+        "followed_at_unix": { "type": "integer" },
+        "pressure_outcome": { "type": "string" },
+        "low_calibration": { "type": "boolean" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        }
+      },
+      "required": ["zone"]
+    },
+    "zoneStatusRow": {
+      "type": "object",
+      "properties": {
+        "zone": { "type": "string" },
+        "spec_zone_glob": { "type": "string" },
+        "deposit_count": { "type": "integer" },
+        "session_count": { "type": "integer" },
+        "independent_lineages": { "type": "integer" },
+        "pressure": { "$ref": "#/$defs/pressure" },
+        "trend": { "$ref": "#/$defs/trend" },
+        "recommendation": { "$ref": "#/$defs/recommendation" },
+        "recommendation_outcome": { "$ref": "#/$defs/recommendationOutcome" },
+        "evidence_truncated": { "type": "boolean" },
+        "window_scan_truncated": { "type": "boolean" }
+      },
+      "required": ["zone", "pressure", "trend"]
+    }
+  },
+  "properties": {
+    "zones": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/zoneStatusRow" }
+    },
+    "causal_threads": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/causalThread" }
+    },
+    "truncated": { "type": "boolean" }
+  }
+}
+

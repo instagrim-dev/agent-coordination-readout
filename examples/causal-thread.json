@@ -1,0 +1,43 @@
+{
+  "id": "thread-0123abcd",
+  "root_zone": "internal/agent/**",
+  "summary": {
+    "root_zone": "internal/agent/**",
+    "related_zones": ["internal/cmd/**", "docs/topics/**"],
+    "related_zone_count": 2,
+    "latest_recommendation": "investigate",
+    "open_risks": ["saturated_pressure", "low_calibration"],
+    "last_touched_paths": ["internal/agent/session.go"],
+    "session_ids": ["sess-123"],
+    "workflow_ids": ["wf-456"],
+    "workstream_ids": ["ws-789"],
+    "output_refs": ["out-abc"],
+    "freshness_state": "surging",
+    "newest_evidence_created_at_unix": 1779235200,
+    "stale_thread": false,
+    "orphan_thread": false,
+    "truncated": false,
+    "mutation_boundary": "read-only recommendation; mutation requires a separate explicit command"
+  },
+  "members": [
+    {
+      "zone": "internal/agent/**",
+      "relationship_kinds": ["root"],
+      "confidence": 1,
+      "pressure_state": "saturated",
+      "trend_state": "surging",
+      "recommendation_action": "investigate"
+    },
+    {
+      "zone": "internal/cmd/**",
+      "relationship_kinds": ["shared_workflow"],
+      "confidence": 0.9,
+      "pressure_state": "warming",
+      "trend_state": "current"
+    }
+  ],
+  "relationship_kinds": ["shared_workflow"],
+  "confidence": 0.95,
+  "truncated": false
+}
+

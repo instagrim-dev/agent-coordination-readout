@@ -1,0 +1,43 @@
+{
+  "zones": [
+    {
+      "zone": "internal/agent/session.go",
+      "spec_zone_glob": "internal/agent/**",
+      "deposit_count": 4,
+      "session_count": 2,
+      "independent_lineages": 2,
+      "pressure": {
+        "state": "saturated",
+        "score": 6.5,
+        "positive_count": 4,
+        "independent_lineages": 2,
+        "boundary": "current_partition",
+        "basis": "active_current_partition_window"
+      },
+      "trend": {
+        "state": "surging",
+        "current_deposit_count": 3,
+        "recent_deposit_count": 1,
+        "short_window_seconds": 300,
+        "medium_window_seconds": 3600
+      },
+      "recommendation": {
+        "action": "investigate",
+        "confidence": 0.85,
+        "reasons": ["signal zone pressure is saturated"],
+        "evidence": [
+          {
+            "kind": "pressure",
+            "zone": "internal/agent/**",
+            "state": "saturated",
+            "summary": "pressure score 6.50 lineages=2"
+          }
+        ],
+        "next_explicit_command": "bmo stigmergy explain --zone 'internal/agent/**'",
+        "mutation_boundary": "read-only recommendation; mutation requires a separate explicit command"
+      }
+    }
+  ],
+  "truncated": false
+}
+
