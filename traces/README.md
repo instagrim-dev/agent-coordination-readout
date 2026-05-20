@@ -12,6 +12,11 @@ zones, states, counters, command actions, and path hints only. Raw prompts,
 message bodies, workflow outputs, secrets, and absolute local paths are out of
 scope for this corpus.
 
+BMO runtime trace export uses the same JSONL envelope. A live export is expected
+to be a redacted contract story from current BMO state, not a database dump:
+pressure, recommendation, explicit command, outcome, calibration, and the
+next-agent packet.
+
 ## Scenarios
 
 - `followed-recommendation.jsonl`: pressure is deposited, an investigate

@@ -20,6 +20,9 @@ the stigmergic delivery contract.
 8. Reference traces replay the lifecycle order from pressure deposit to
    recommendation, explicit command, outcome, calibration, and causal-thread
    handoff without embedding raw logs.
+9. Runtime trace exports use the same JSONL envelope and replay checks as the
+   reference corpus, while preserving read purity and redacting private local
+   data.
 
 ## BMO Reference Checks
 
@@ -33,4 +36,7 @@ That task validates the reference JSON fixtures against
 `schemas/stigmergic-delivery.schema.json`, checks BMO-generated read payloads
 against the same schema, proves read-purity for explain/triage/signal-zone
 surfaces, validates `traces/` lifecycle fixtures, and verifies explicit
-command-event audit rows for the mutation commands covered by the contract.
+command-event audit rows for the mutation commands covered by the contract. It
+also seeds a complete BMO runtime lifecycle and validates `bmo stigmergy trace
+export` output against the trace schema, lifecycle replay invariants, privacy
+rules, and read-purity expectations.
