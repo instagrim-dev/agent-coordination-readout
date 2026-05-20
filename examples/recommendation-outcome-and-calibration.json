@@ -1,0 +1,30 @@
+{
+  "recommendation_outcome": {
+    "snapshot_id": "rec-0123",
+    "snapshot_emitted_at_unix": 1779235100,
+    "original_action": "investigate",
+    "original_pressure_state": "saturated",
+    "original_trend_state": "surging",
+    "followed_command_action": "review",
+    "followed_at_unix": 1779235200,
+    "command_followed": true,
+    "pressure_outcome": "improved"
+  },
+  "recommendation_calibration": {
+    "family_key": "investigate|saturated|surging||pressure+trend",
+    "window_seconds": 2592000,
+    "sample_count": 3,
+    "followed_count": 2,
+    "follow_rate": 0.67,
+    "improved_count": 1,
+    "improvement_rate": 0.33,
+    "stale_count": 1,
+    "worsened_count": 0,
+    "stale_or_worsened_rate": 0.33,
+    "confidence_adjustment": -0.05,
+    "adjusted_confidence": 0.8,
+    "low_calibration": false,
+    "flags": ["mixed_outcomes"],
+    "mutation_boundary": "read-only calibration; mutation requires a separate explicit command"
+  }
+}

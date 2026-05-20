@@ -23,8 +23,11 @@ the stigmergic delivery contract.
 In the BMO repository, the current focused reference checks are:
 
 ```bash
-go test ./internal/app ./internal/cmd ./internal/agent/tools ./internal/mcp/tools ./internal/signalfabric -run 'Recommendation|CausalThread|Stigmergy|SignalZones|LeaveSignal|Explain|RulesAccept|RulesDismiss|RulesPrune|RulesLifecycle' -count=1
+task test:stigmergy-spec
 ```
 
-These are implementation checks, not the final portable conformance suite.
-
+That task validates the reference JSON fixtures against
+`schemas/stigmergic-delivery.schema.json`, checks BMO-generated read payloads
+against the same schema, proves read-purity for explain/triage/signal-zone
+surfaces, and verifies explicit command-event audit rows for the mutation
+commands covered by the contract.

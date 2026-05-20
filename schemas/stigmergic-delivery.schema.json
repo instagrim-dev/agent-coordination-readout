@@ -121,6 +121,121 @@
         "canary_outcome": { "type": "string" }
       }
     },
+    "explainResult": {
+      "type": "object",
+      "properties": {
+        "zone": { "type": "string" },
+        "state": { "type": "string" },
+        "recommended_action": { "type": "string" },
+        "recommendation": { "$ref": "#/$defs/recommendation" },
+        "recommendation_outcome": { "$ref": "#/$defs/recommendationOutcome" },
+        "causal_thread": { "$ref": "#/$defs/causalThread" },
+        "signal_zone": { "$ref": "#/$defs/zoneStatusRow" },
+        "staged_manifests": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/manifestSummary" }
+        },
+        "accepted_rules": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "contributing_signals": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/signalEvidence" }
+        },
+        "evidence_truncated": { "type": "boolean" },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["zone", "state", "recommended_action"]
+    },
+    "triageResult": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/triageItem" }
+        },
+        "limit": { "type": "integer" },
+        "zone": { "type": "string" },
+        "sort": { "type": "string" },
+        "group": { "type": "string" },
+        "causal_threads": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/causalThread" }
+        },
+        "total": { "type": "integer" },
+        "truncated": { "type": "boolean" },
+        "generated_at_unix": { "type": "integer" },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["items", "limit", "sort", "total", "generated_at_unix"]
+    },
+    "triageItem": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string" },
+        "priority": { "type": "integer" },
+        "zone": { "type": "string" },
+        "recommended_action": { "type": "string" },
+        "recommendation": { "$ref": "#/$defs/recommendation" },
+        "recommendation_outcome": { "$ref": "#/$defs/recommendationOutcome" },
+        "thread_id": { "type": "string" },
+        "reason": { "type": "string" },
+        "manifest_id": { "type": "string" },
+        "rule_config_id": { "type": "string" },
+        "signal_id": { "type": "string" },
+        "classification": { "type": "string" },
+        "warning": { "type": "string" },
+        "lifecycle_mode": { "type": "string" },
+        "confidence": { "type": "number" },
+        "fired_count": { "type": "integer" },
+        "failure_count": { "type": "integer" },
+        "observed_benefit_count": { "type": "integer" },
+        "last_fired_at": { "type": "integer" },
+        "accepted_at": { "type": "integer" },
+        "canary_window_age_seconds": { "type": "integer" },
+        "health_score": { "type": "number" },
+        "deposit_count": { "type": "integer" },
+        "session_count": { "type": "integer" },
+        "evidence_count": { "type": "integer" },
+        "zone_heat_score": { "type": "number" },
+        "zone_pressure_state": { "type": "string" },
+        "zone_pressure_score": { "type": "number" },
+        "zone_trend_state": { "type": "string" },
+        "independent_lineages": { "type": "integer" }
+      },
+      "required": ["kind", "priority", "zone", "recommended_action", "reason"]
+    },
+    "manifestSummary": {
+      "type": "object",
+      "properties": {
+        "manifest_id": { "type": "string" },
+        "zone": { "type": "string" },
+        "confidence": { "type": "number" },
+        "signal_id": { "type": "string" }
+      },
+      "required": ["manifest_id", "zone"]
+    },
+    "signalEvidence": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "zone": { "type": "string" },
+        "kind": { "type": "string" },
+        "created_at_unix": { "type": "integer" },
+        "expires_at_unix": { "type": "integer" },
+        "strength_milli": { "type": "integer" },
+        "source": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "required": ["id", "zone", "kind"]
+    },
     "causalThread": {
       "type": "object",
       "properties": {
@@ -153,6 +268,10 @@
         },
         "related_zone_count": { "type": "integer" },
         "latest_recommendation": { "type": "string" },
+        "active_command_history": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/threadCommand" }
+        },
         "open_risks": {
           "type": "array",
           "items": { "type": "string" }
@@ -183,6 +302,16 @@
         "orphan_thread": { "type": "boolean" },
         "truncated": { "type": "boolean" },
         "mutation_boundary": { "type": "string" }
+      }
+    },
+    "threadCommand": {
+      "type": "object",
+      "properties": {
+        "zone": { "type": "string" },
+        "action": { "type": "string" },
+        "followed_at_unix": { "type": "integer" },
+        "pressure_outcome": { "type": "string" },
+        "canary_outcome": { "type": "string" }
       }
     },
     "causalThreadMember": {
@@ -261,7 +390,10 @@
       "type": "array",
       "items": { "$ref": "#/$defs/causalThread" }
     },
+    "explain": { "$ref": "#/$defs/explainResult" },
+    "triage": { "$ref": "#/$defs/triageResult" },
+    "recommendation_outcome": { "$ref": "#/$defs/recommendationOutcome" },
+    "recommendation_calibration": { "$ref": "#/$defs/calibration" },
     "truncated": { "type": "boolean" }
   }
 }
-

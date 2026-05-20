@@ -1,0 +1,30 @@
+{
+  "triage": {
+    "items": [
+      {
+        "kind": "hot_signal_zone",
+        "priority": 4,
+        "zone": "internal/agent/**",
+        "recommended_action": "investigate",
+        "recommendation": {
+          "action": "investigate",
+          "confidence": 0.85,
+          "next_explicit_command": "bmo stigmergy explain --zone 'internal/agent/**'",
+          "mutation_boundary": "read-only recommendation; mutation requires a separate explicit command"
+        },
+        "recommendation_outcome": {
+          "snapshot_id": "rec-0123",
+          "command_followed": true,
+          "pressure_outcome": "improved"
+        },
+        "reason": "signal zone pressure is saturated",
+        "zone_pressure_state": "saturated",
+        "zone_trend_state": "surging"
+      }
+    ],
+    "limit": 20,
+    "sort": "priority",
+    "total": 1,
+    "generated_at_unix": 1779235300
+  }
+}

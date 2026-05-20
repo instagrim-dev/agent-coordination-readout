@@ -1,0 +1,28 @@
+{
+  "explain": {
+    "zone": "internal/agent/**",
+    "state": "attention",
+    "recommended_action": "investigate",
+    "recommendation": {
+      "action": "investigate",
+      "confidence": 0.85,
+      "reasons": ["signal zone pressure is saturated"],
+      "evidence": [
+        {
+          "kind": "pressure",
+          "zone": "internal/agent/**",
+          "state": "saturated"
+        }
+      ],
+      "next_explicit_command": "bmo stigmergy explain --zone 'internal/agent/**'",
+      "mutation_boundary": "read-only recommendation; mutation requires a separate explicit command"
+    },
+    "recommendation_outcome": {
+      "snapshot_id": "rec-0123",
+      "snapshot_emitted_at_unix": 1779235100,
+      "original_action": "investigate",
+      "command_followed": true,
+      "pressure_outcome": "improved"
+    }
+  }
+}
