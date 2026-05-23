@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.bmo.local/operator-cognition/v2/schema.json",
+  "title": "Operator Cognition Readout",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "profile",
+    "window_seconds",
+    "snapshots_in_window",
+    "command_events_in_window",
+    "zones_touched",
+    "patterns",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 2 },
+    "profile": { "type": "string", "const": "bmo" },
+    "window_seconds": { "type": "integer", "minimum": 1 },
+    "snapshots_in_window": { "type": "integer", "minimum": 0 },
+    "command_events_in_window": { "type": "integer", "minimum": 0 },
+    "zones_touched": { "type": "integer", "minimum": 0 },
+    "scope_filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session_id": { "type": "string" },
+        "workstream_id": { "type": "string" },
+        "zone": { "type": "string" }
+      },
+      "anyOf": [
+        { "required": ["session_id"], "properties": { "session_id": { "minLength": 1 } } },
+        { "required": ["workstream_id"], "properties": { "workstream_id": { "minLength": 1 } } },
+        { "required": ["zone"], "properties": { "zone": { "minLength": 1 } } }
+      ]
+    },
+    "trend_rollups": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/trendRollup" }
+    },
+    "patterns": {
+      "type": "array",
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/pattern" }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/warning" }
+    }
+  },
+  "$defs": {
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string" },
+        "id": { "type": "string" },
+        "zone": { "type": "string" },
+        "state": { "type": "string" },
+        "summary": { "type": "string" }
+      },
+      "required": ["kind"]
+    },
+    "pattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "enum": [
+            "low_calibration_accept_cluster",
+            "recommendation_ignore_cluster",
+            "follow_through_gap_cluster",
+            "command_alignment_mismatch_cluster"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["present", "partial", "advisory", "missing", "insufficient_history"]
+        },
+        "summary": { "type": "string" },
+        "evidence_refs": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/evidenceRef" }
+        }
+      },
+      "required": ["key", "status", "summary", "evidence_refs"]
+    },
+    "trendRollup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bucket_start_unix": { "type": "integer" },
+        "bucket_end_unix": { "type": "integer" },
+        "snapshots": { "type": "integer", "minimum": 0 },
+        "followed": { "type": "integer", "minimum": 0 },
+        "ignored": { "type": "integer", "minimum": 0 },
+        "follow_through_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["present", "partial", "advisory", "missing", "insufficient_history"]
+        }
+      },
+      "required": ["bucket_start_unix", "bucket_end_unix", "snapshots", "followed", "ignored", "status"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "type": "string" },
+        "durability": { "type": "string" },
+        "summary": { "type": "string" }
+      },
+      "required": ["name", "kind", "durability", "summary"]
+    },
+    "warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" }
+      },
+      "required": ["code", "message"]
+    }
+  }
+}

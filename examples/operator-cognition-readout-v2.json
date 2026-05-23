@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "profile": "bmo",
+  "window_seconds": 2592000,
+  "snapshots_in_window": 3,
+  "command_events_in_window": 3,
+  "zones_touched": 1,
+  "scope_filter": {
+    "session_id": "sess-mismatch-ref"
+  },
+  "patterns": [
+    {
+      "key": "command_alignment_mismatch_cluster",
+      "status": "present",
+      "summary": "3 followed commands diverged from the recommended next explicit command or snapshot scope.",
+      "evidence_refs": [
+        {
+          "kind": "recommendation_snapshot",
+          "id": "rec-mm-1",
+          "zone": "zone/a",
+          "state": "accept",
+          "summary": "credited command diverged from next_explicit_command"
+        },
+        {
+          "kind": "recommendation_snapshot",
+          "id": "rec-mm-2",
+          "zone": "zone/a",
+          "state": "accept",
+          "summary": "credited command diverged from next_explicit_command"
+        },
+        {
+          "kind": "recommendation_snapshot",
+          "id": "rec-mm-3",
+          "zone": "zone/a",
+          "state": "accept",
+          "summary": "credited command diverged from next_explicit_command"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "recommendation_snapshots",
+      "kind": "runtime_store",
+      "durability": "durable",
+      "summary": "Recorded recommendation snapshots from explain, triage, and signal-zone readouts."
+    },
+    {
+      "name": "recommendation_command_events",
+      "kind": "runtime_store",
+      "durability": "durable",
+      "summary": "Explicit operator command events credited against prior recommendations."
+    }
+  ]
+}

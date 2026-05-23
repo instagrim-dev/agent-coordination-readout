@@ -116,9 +116,11 @@ The ledger SHOULD distinguish:
 Read surfaces MAY consume ledger state. Read surfaces MUST NOT append
 snapshots merely because they were read.
 
-Explicit review or decision commands MAY append snapshots when the
-recommendation materially differs from the latest snapshot for the same zone or
-manifest.
+Recommendation snapshot capture MUST be an explicit audit-write action. Normal
+review or decision commands MAY record command events, but they MUST NOT append
+recommendation snapshots as an implicit side effect. A conforming
+implementation MAY expose an operator-controlled flag or command that records
+the current recommendation snapshot before or beside a review/decision command.
 
 ## 7. Recommendation Outcome
 
@@ -260,4 +262,18 @@ BMO's initial implementation maps this spec to:
 - agent tools `leave_signal`, `explain_stigmergy`, `stigmergy_triage`
 - MCP signal-zone read tools
 - explicit rules commands for review and lifecycle mutation
+- explicit recommendation snapshot capture via `--record-recommendation`
 
+### Operator cognition readout (schema v2)
+
+BMO exposes a separate read-only operator cognition JSON contract (`schema_version: 2`)
+summarizing recommendation follow-through from the outcome ledger. Normative JSON
+Schema and a bounded example live in this repository:
+
+- `schemas/operator-cognition.schema.json`
+- `examples/operator-cognition-readout-v2.json`
+
+BMO validates a manifest-backed reference corpus in
+`../bmo/internal/stigmergyconformance/testdata/operator_cognition/` via
+`ValidateOperatorCognitionPayload` when `task test:stigmergy-spec` runs. This
+readout MUST NOT infer operator psychology from chat or grade operators.
