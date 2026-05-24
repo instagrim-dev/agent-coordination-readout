@@ -18,8 +18,8 @@ The initial source of truth is the local BMO implementation and docs under:
 - `../bmo/internal/signalfabric/`
 - `../bmo/internal/app/stigmergy_*.go`
 - `../bmo/internal/app/recommendation_outcome_ledger.go`
-- `../bmo/docs/topics/stigmergic-delivery.md`
-- `../bmo/docs/topics/programmable-signal-fabric.md`
+- `../bmo/docs/topics/organism/stigmergic-delivery.md`
+- `../bmo/docs/topics/organism/signal-fabric.md`
 
 When updating the spec, verify behavior against source code or tests before
 changing normative language.

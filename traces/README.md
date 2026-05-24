@@ -14,8 +14,9 @@ scope for this corpus.
 
 BMO runtime trace export uses the same JSONL envelope. A live export is expected
 to be a redacted contract story from current BMO state, not a database dump:
-pressure, recommendation, explicit command, outcome, calibration, and the
-next-agent packet.
+pressure, recommendation, optional explicit command, outcome, calibration, and
+the next-agent packet. `command_recorded` appears only when the outcome says a
+recommendation was followed.
 
 ## Scenarios
 

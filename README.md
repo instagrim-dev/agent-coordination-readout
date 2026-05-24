@@ -40,5 +40,5 @@ The initial draft is grounded in the local BMO source tree:
 - `../bmo/internal/app/stigmergy_trace_export.go`
 - `../bmo/internal/app/recommendation_outcome_ledger.go`
 - `../bmo/internal/stigmergyconformance/`
-- `../bmo/docs/topics/stigmergic-delivery.md`
-- `../bmo/docs/topics/programmable-signal-fabric.md`
+- `../bmo/docs/topics/organism/stigmergic-delivery.md`
+- `../bmo/docs/topics/organism/signal-fabric.md`
