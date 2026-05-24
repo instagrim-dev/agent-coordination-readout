@@ -1,26 +1,29 @@
 # Agent Instructions
 
-This repository owns the BMO Stigmergic Delivery specification. Keep it
-independent from the BMO implementation repository.
+This repository owns the Agent Coordination Readout specification — the
+read-model and explicit-actuation contract over the Agent Coordination
+Substrate.
 
 ## Scope
 
 - Specify observable contracts, JSON shapes, invariants, and conformance
-  expectations for stigmergic delivery.
+  expectations for coordination readout surfaces.
 - Prefer normative current behavior over roadmap language.
 - Keep implementation notes clearly marked as non-normative.
-- Do not move BMO product code into this repository.
+- Do not move product code into this repository.
 
-## Source Alignment
+## Upstream
 
-The initial source of truth is the local BMO implementation and docs under:
+The normative substrate behavior is defined in:
 
-- `../bmo/internal/signalfabric/`
-- `../bmo/internal/app/stigmergy_*.go`
-- `../bmo/internal/app/recommendation_outcome_ledger.go`
-- `../bmo/docs/topics/organism/stigmergic-delivery.md`
-- `../bmo/docs/topics/organism/signal-fabric.md`
+- [agent-coordination-substrate](https://github.com/instagrim-dev/agent-coordination-substrate)
 
-When updating the spec, verify behavior against source code or tests before
-changing normative language.
+When updating the spec, verify against the substrate specification and
+at least one conforming implementation before changing normative language.
 
+## Style
+
+- Authoritative specification prose only. No narration about the
+  document's creation, derivation, or editing process.
+- RFC 2119 keywords for normative requirements.
+- Engineering-native vocabulary (see Appendix A in SPEC.md).

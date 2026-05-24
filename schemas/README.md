@@ -1,8 +1,13 @@
 # Schemas
 
-This directory contains draft JSON schemas for the stigmergic delivery read
-models.
+JSON Schema definitions (Draft 2020-12) for the Agent Coordination Readout
+specification.
 
-The current schema is intentionally conservative. It describes the shared JSON
-shape without attempting to encode every implementation-specific limit.
+| Schema | Description |
+|--------|-------------|
+| `stigmergic-delivery.schema.json` | Wire/read model for zone readouts, recommendation packets, outcomes, and causal threads |
+| `operator-cognition.schema.json` | Operator cognition readout surface (schema v2) |
 
+Schemas describe the shared JSON shape without encoding implementation-specific
+limits. Implementations MAY extend with additional fields; extensions SHOULD use
+an `x_` prefix to avoid collision with future spec versions.
